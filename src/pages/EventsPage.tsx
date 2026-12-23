@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { Calendar, MapPin, Clock, Users, ExternalLink, Star } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import WebinarRecordingPopup from '@/components/WebinarRecordingPopup';
 import PageBanner from '@/components/PageBanner';
 import SwipableEventImage from '@/components/SwipableEventImage';
 
@@ -1087,6 +1088,7 @@ const EventsPage = () => {
       </section>
 
       <Footer />
+      <WebinarRecordingPopup />
     </div>);
 
 };

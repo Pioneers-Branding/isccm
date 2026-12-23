@@ -8,6 +8,7 @@ import MembershipSection from '@/components/MembershipSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import QuickContactForm from '@/components/QuickContactForm';
 import Footer from '@/components/Footer';
+import WebinarRecordingPopup from '@/components/WebinarRecordingPopup';
 
 const HomePage = () => {
   return (
@@ -31,6 +32,7 @@ const HomePage = () => {
       </div>
       <QuickContactForm />
       <Footer />
+      <WebinarRecordingPopup autoOpen />
     </div>
   );
 };
