@@ -1,0 +1,44 @@
+Options -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+	AddType text/javascript .js .mjs
+	AddType text/css .css
+</IfModule>
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	# Force HTTPS (the X-Forwarded-Proto check avoids a redirect loop behind a proxy/CDN).
+	# The path comes from THE_REQUEST (the original request line) because this server re-runs
+	# these rules after the React fallback below, when REQUEST_URI has become /index.html.
+	# The original query string is appended automatically.
+	RewriteCond %{HTTPS} off
+	RewriteCond %{HTTP:X-Forwarded-Proto} !https
+	RewriteCond %{THE_REQUEST} ^[A-Z]+\s(/[^?\s]*)
+	RewriteRule ^ https://%{HTTP_HOST}%1 [L,R=301,NE]
+
+	# Redirect /index.html directly to /
+	RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+index\.html[\s?] [NC]
+	RewriteRule ^index\.html$ / [R=301,L]
+
+	# Keep source, tooling and VCS out of the web root
+	RewriteRule ^(src|node_modules|public|dist|\.git)(/|$) - [F,L]
+	RewriteRule ^(package(-lock)?\.json|tsconfig(\..*)?\.json|vite\.config\.ts|tailwind\.config\.ts|postcss\.config\.js|eslint\.config\.js|components\.json|README\.md)$ - [F,L]
+
+	# Serve real files/directories as-is
+	RewriteCond %{REQUEST_FILENAME} -f [OR]
+	RewriteCond %{REQUEST_FILENAME} -d
+	RewriteRule ^ - [L]
+
+	# React Router fallback (skip file-like paths so missing assets 404)
+	RewriteCond %{REQUEST_URI} !\.
+	RewriteRule ^ index.html [L]
+</IfModule>
+
+# HSTS: browsers must always use HTTPS for this site (1 year).
+# The live server currently ignores Header lines in .htaccess (only rewrite rules apply),
+# so HSTS must also be added in the server/vhost configuration. Kept here for Apache/LiteSpeed Enterprise.
+<IfModule mod_headers.c>
+	Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
