@@ -4,10 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
-import { Calendar, MapPin, Clock, Users, ExternalLink, Star } from 'lucide-react';
+import { Calendar, MapPin, Clock, Users, ExternalLink, PlayCircle, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WebinarRecordingPopup from '@/components/WebinarRecordingPopup';
+import { ROUNDTABLE_PATH } from '@/data/roundtableWebinars';
 import PageBanner from '@/components/PageBanner';
 import SwipableEventImage from '@/components/SwipableEventImage';
 
@@ -40,33 +42,6 @@ const EventsPage = () => {
 
   const upcomingEvents: UpcomingEvent[] = [
     {
-      id: 114,
-      title: "Critical Care Roundtable II – Oxygen Therapy & Devices (Live Zoom Webinar)",
-      date: "Dec 22, 2026",
-      time: "07:00 PM – 08:00 PM IST (Mumbai, Kolkata, New Delhi)",
-      location: "Zoom Meeting (ID: 842 9429 2313 | Passcode: 785494)",
-      type: "Live Zoom Webinar",
-      featured: true,
-      image: "/Webinar.pdf",
-      description:
-        "ISCCM Delhi Chapter is inviting you to a scheduled Zoom meeting — Critical Care Roundtable II: Live Interactive Webinar on Oxygen Therapy Devices (O2 Therapy & Devices). Speaker & Course Convener: Dr. Akhil Taneja | Series Moderator: Dr. Rajesh Pande | Panellists: Dr. Prateek Koolwal, Dr. Ruchi Gupta & Dr. Nirdesh Thakore | Academic Leads: Dr. Amit Goel & Dr. Anup Agarwal | Series Coordinators: Dr. Anish Gupta & Dr. Prashant Singh.",
-      attendees: "IDCCM, IFCCM, DrNB and EDIC Candidates",
-      registrationOpen: true,
-      price: "Live Interactive Webinar",
-      highlights: [
-        "Topic: Oxygen Therapy Devices (O2 Therapy & Devices)",
-        "Time: Dec 22, 2026 07:00 PM Mumbai, Kolkata, New Delhi (7:00–8:00 PM IST)",
-        "Meeting ID: 842 9429 2313 | Passcode: 785494",
-        "Join & Take Notes: https://us06web.zoom.us/j/84294292313?pwd=2OUDDOl32obDcOVLBscTpNxnLvpWrS.1&mynotes=on",
-        "Meeting Chat Link: https://us06web.zoom.us/launch/jc/84294292313",
-        "One Tap Mobile: +16892781000,,84294292313#,,,,*785494# US | +17193594580,,84294292313#,,,,*785494# US",
-        "Join by SIP: 84294292313@zoomcrc.com",
-        "Join Instructions: https://us06web.zoom.us/meetings/84294292313/invitations?signature=UN0JT_6athcHIs0TIXHwpW7_EXGgKlTiDG5DLW7z0p4",
-      ],
-      brochureUrl: "/Webinar.pdf",
-      registrationUrl: "https://us06web.zoom.us/j/84294292313?pwd=2OUDDOl32obDcOVLBscTpNxnLvpWrS.1",
-    },
-    {
       id: 113,
       title: "Critical Care Roundtable – A Comprehensive Practical Viva Series",
       date: "Starting 22nd December 2026",
@@ -94,6 +69,22 @@ const EventsPage = () => {
 
   // Past events list with recent 2024-2026 events organized chronologically
   const pastEvents = [
+    {
+      id: 114,
+      title: "Critical Care Roundtable II – Oxygen Therapy & Devices",
+      date: "December 22, 2026",
+      location: "Online Webinar",
+      type: "Webinar",
+      image: "/critical-care-roundtable-2.jpg",
+      description: "Live interactive webinar on Oxygen Therapy Devices, part of the Critical Care Roundtable series. Speaker & Course Convener: Dr. Akhil Taneja. Series Moderator: Dr. Rajesh Pande. Panellists: Dr. Prateek Koolwal, Dr. Ruchi Gupta & Dr. Nirdesh Thakore.",
+      attendees: "IDCCM, IFCCM, DrNB & EDIC",
+      highlights: [
+        "Topic: Oxygen Therapy Devices",
+        "Academic Leads: Dr. Amit Goel & Dr. Anup Agarwal",
+        "Series Coordinators: Dr. Anish Gupta & Dr. Prashant Singh",
+      ],
+      recordingPath: ROUNDTABLE_PATH,
+    },
     {
       id: 301,
       title: "DCCS 2024",
@@ -1078,6 +1069,14 @@ const EventsPage = () => {
                           </div>
                         </DialogContent>
                       </Dialog>
+                      {event.recordingPath && (
+                        <Button asChild variant="outline" className="mt-3 w-full border-[#BA0A1E] text-[#BA0A1E] hover:bg-[#BA0A1E] hover:text-white">
+                          <Link to={event.recordingPath}>
+                            <PlayCircle className="mr-2 h-4 w-4" />
+                            Watch Recording
+                          </Link>
+                        </Button>
+                      )}
                     </CardContent>
                   </Card>
                 )}

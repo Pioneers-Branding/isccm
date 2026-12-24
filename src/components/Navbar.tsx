@@ -42,9 +42,10 @@ const Navbar = () => {
     };
   }, []);
 
-  const mainMenuItems = [
+  const mainMenuItems: { name: string; subLabel?: string; href: string; type: string }[] = [
   { name: 'About ISCCM', href: '/about', type: 'internal' },
   { name: 'Events', href: '/events', type: 'internal' },
+  { name: 'Critical Care Roundtable', subLabel: 'Webinar Series', href: '/critical-care-roundtable', type: 'internal' },
   { name: 'Executive Committee', href: '/executive-committee', type: 'internal' },
   { name: 'Gallery', href: '/gallery', type: 'internal' }];
 
@@ -113,7 +114,10 @@ const Navbar = () => {
               'text-gray-700 hover:text-[#BA0A1E]'}`
               }>
 
-                <span className="relative z-10">{item.name}</span>
+                <span className="relative z-10 block text-center leading-tight">
+                  {item.name}
+                  {item.subLabel && <span className="block text-xs">{item.subLabel}</span>}
+                </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-[#BA0A1E]/5 to-[#035D8E]/5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-[#BA0A1E] to-[#035D8E] transition-all duration-300 ${
               isActivePage(item.href) ? 'w-full' : 'w-0 group-hover:w-full'}`
@@ -237,8 +241,8 @@ const Navbar = () => {
 
           {/* Desktop Menu - Medium Large screens (1024px-1399px) - NO JOIN BUTTON */}
           <div className="hidden lg:flex min-[1400px]:hidden items-center space-x-1">
-            {/* Show first 3 main items directly */}
-            {mainMenuItems.slice(0, 3).map((item) =>
+            {/* Show first 4 main items directly */}
+            {mainMenuItems.slice(0, 4).map((item) =>
             <Link
               key={item.name}
               to={item.href}
@@ -248,7 +252,10 @@ const Navbar = () => {
               'text-gray-700 hover:text-[#BA0A1E]'}`
               }>
 
-                <span className="relative z-10">{item.name}</span>
+                <span className="relative z-10 block text-center leading-tight">
+                  {item.name}
+                  {item.subLabel && <span className="block text-xs">{item.subLabel}</span>}
+                </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-[#BA0A1E]/5 to-[#035D8E]/5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-[#BA0A1E] to-[#035D8E] transition-all duration-300 ${
               isActivePage(item.href) ? 'w-full' : 'w-0 group-hover:w-full'}`
@@ -378,7 +385,7 @@ const Navbar = () => {
               <div className={`absolute top-full right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 transition-all duration-300 z-50 ${desktopMoreOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible translate-y-2'}`}>
                 <div className="py-2">
                   {/* Remaining main items (Gallery) */}
-                  {mainMenuItems.slice(3).map((item) =>
+                  {mainMenuItems.slice(4).map((item) =>
                   <Link
                     key={item.name}
                     to={item.href}
@@ -481,6 +488,7 @@ const Navbar = () => {
                 onClick={() => setIsMenuOpen(false)}>
 
                   {item.name}
+                  {item.subLabel && <span className="block text-xs opacity-80">{item.subLabel}</span>}
                 </Link>
               )}
               

@@ -10,6 +10,16 @@ const PastEventsSection = () => {
 
   const pastEvents = [
   {
+    id: 114,
+    title: "Critical Care Roundtable II – Oxygen Therapy & Devices",
+    date: "22 Dec 2026",
+    location: "Online Webinar",
+    type: "Webinar",
+    image: "/critical-care-roundtable-2.jpg",
+    description: "Live interactive webinar on Oxygen Therapy Devices, part of the Critical Care Roundtable series. Speaker & Course Convener: Dr. Akhil Taneja. Series Moderator: Dr. Rajesh Pande. Panellists: Dr. Prateek Koolwal, Dr. Ruchi Gupta & Dr. Nirdesh Thakore.",
+    attendees: "IDCCM, IFCCM, DrNB & EDIC"
+  },
+  {
     id: 301,
     title: "DCCS 2024",
     date: "14-15 NOVEMBER",

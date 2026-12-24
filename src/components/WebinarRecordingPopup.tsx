@@ -7,16 +7,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { driveViewUrl, roundtableWebinars } from '@/data/roundtableWebinars';
 
-// To feature a different recording, update the details here.
-// Changing the id makes the popup open again for returning visitors.
-const RECORDING = {
-  id: 'roundtable-2-oxygen-therapy',
-  title: 'Critical Care Roundtable II – Oxygen Therapy & Devices',
-  date: '22 December 2026',
-  speakers: 'Dr. Akhil Taneja, Dr. Rajesh Pande, Dr. Prateek Koolwal, Dr. Ruchi Gupta & Dr. Nirdesh Thakore',
-  url: 'https://drive.google.com/file/d/17dsw9yRAlCq9DExnkYuYSgy5YJdSGbnd/view?usp=sharing',
-};
+// The popup always features the newest recording in src/data/roundtableWebinars.ts.
+const RECORDING = roundtableWebinars[0];
 
 const SEEN_KEY = `webinar-recording-seen:${RECORDING.id}`;
 const OPEN_DELAY_MS = 1200;
@@ -76,7 +70,7 @@ const WebinarRecordingPopup: React.FC<WebinarRecordingPopupProps> = ({ autoOpen 
             <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide">
               Recording now available
             </span>
-            <DialogTitle className="text-xl font-bold leading-snug sm:text-2xl">{RECORDING.title}</DialogTitle>
+            <DialogTitle className="text-xl font-bold leading-snug sm:text-2xl">{RECORDING.title}: {RECORDING.topic}</DialogTitle>
             <DialogDescription className="text-white/90">
               Missed the live webinar? Watch the full session at your convenience.
             </DialogDescription>
@@ -90,12 +84,12 @@ const WebinarRecordingPopup: React.FC<WebinarRecordingPopupProps> = ({ autoOpen 
               </p>
               <p className="flex items-start gap-3">
                 <Users className="h-5 w-5 shrink-0 text-[#035D8E]" aria-hidden="true" />
-                <span>{RECORDING.speakers}</span>
+                <span>{RECORDING.speaker}, {RECORDING.moderator}, {RECORDING.panellists}</span>
               </p>
             </div>
 
             <a
-              href={RECORDING.url}
+              href={driveViewUrl(RECORDING.driveFileId)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#BA0A1E] px-6 py-3 font-semibold text-white shadow-lg transition-colors hover:bg-[#035D8E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#035D8E] focus-visible:ring-offset-2"

@@ -27,6 +27,7 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import PrivacyPolicyHindiPage from "./pages/PrivacyPolicyHindiPage";
 import TermsPage from "./pages/TermsPage";
 import DataRequestPage from "./pages/DataRequestPage";
+import CriticalCareRoundtablePage from "./pages/CriticalCareRoundtablePage";
 import NotFound from "./pages/NotFound";
 
 
@@ -42,6 +43,7 @@ const App = () =>
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/events" element={<EventsPage />} />
+          <Route path="/critical-care-roundtable" element={<CriticalCareRoundtablePage />} />
           <Route path="/executive-committee" element={<ExecutiveCommitteePage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/dccs-2024" element={<DCCS2024Page />} />

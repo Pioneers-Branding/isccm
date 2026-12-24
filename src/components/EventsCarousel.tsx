@@ -28,42 +28,31 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+interface CarouselEvent {
+    id: number;
+    title: string;
+    date: string;
+    time: string;
+    location: string;
+    attendees: string;
+    image: string;
+    images?: string[];
+    brochureUrl?: string;
+    description: string;
+    featured: boolean;
+    type: string;
+    speakers: string[];
+    price: string;
+    highlights: string[];
+    category: string;
+    registrationOpen: boolean;
+    videoUrl: string;
+    registrationUrl: string;
+}
+
 const EventsCarousel = () => {
     const navigate = useNavigate();
-    const events = [
-        {
-            id: 114,
-            title: "Critical Care Roundtable II – Oxygen Therapy & Devices (Live Zoom Webinar)",
-            date: "Dec 22, 2026",
-            time: "07:00 PM – 08:00 PM IST (Mumbai, Kolkata, New Delhi)",
-            location: "Zoom Meeting (ID: 842 9429 2313 | Passcode: 785494)",
-            attendees: "IDCCM | IFCCM | DrNB | EDIC Candidates",
-            image: "/Webinar.pdf",
-            brochureUrl: "/Webinar.pdf",
-            description:
-                "ISCCM Delhi Chapter invites you to a scheduled Live Interactive Webinar on 'Oxygen Therapy & Devices' (Critical Care Roundtable II) on Tuesday, Dec 22, 2026 at 07:00 PM IST. Speaker & Course Convener: Dr. Akhil Taneja; Series Moderator: Dr. Rajesh Pande; Panellists: Dr. Prateek Koolwal, Dr. Ruchi Gupta & Dr. Nirdesh Thakore.",
-            featured: true,
-            type: "Live Zoom Webinar",
-            speakers: [
-                "Dr. Akhil Taneja",
-                "Dr. Rajesh Pande",
-                "Dr. Prateek Koolwal",
-                "Dr. Ruchi Gupta",
-                "Dr. Nirdesh Thakore",
-            ],
-            price: "",
-            highlights: [
-                "Topic: Oxygen Therapy Devices (O2 Therapy & Devices)",
-                "Meeting ID: 842 9429 2313 | Passcode: 785494",
-                "Academic Leads: Dr. Amit Goel & Dr. Anup Agarwal",
-                "Series Coordinators: Dr. Anish Gupta & Dr. Prashant Singh",
-            ],
-            category: "Upcoming Event",
-            registrationOpen: true,
-            videoUrl: "",
-            registrationUrl:
-                "https://us06web.zoom.us/j/84294292313?pwd=2OUDDOl32obDcOVLBscTpNxnLvpWrS.1",
-        },
+    const events: CarouselEvent[] = [
         {
             id: 113,
             title: "Critical Care Roundtable – A Comprehensive Practical Viva Series",
