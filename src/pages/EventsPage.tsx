@@ -87,7 +87,7 @@ const EventsPage = () => {
     },
     {
       id: 301,
-      title: "DCCS 2024",
+      title: "DCCS 2026",
       date: "14-15 NOVEMBER",
       location: "INDIA HABITAT CENTRE, NEW DELHI",
       type: "Conference",
@@ -95,10 +95,10 @@ const EventsPage = () => {
       images: [
         "/WhatsApp Image 2026-11-18 at 8.37.30 PM.jpeg",
       ],
-      description: "21st Delhi Critical Care Symposium (DCCS 2024 / 2026) held at The Stein Auditorium, India Habitat Centre, New Delhi on 14-15 November. Featuring lamp lighting, souvenir launch, plenary debates ('सच का सामना'), cultural show ('Starlight Soiree'), and leading national & international faculty.",
+      description: "21st Delhi Critical Care Symposium (DCCS 2026) held at The Stein Auditorium, India Habitat Centre, New Delhi on 14-15 November. Featuring lamp lighting, souvenir launch, plenary debates ('सच का सामना'), cultural show ('Starlight Soiree'), and leading national & international faculty.",
       attendees: "600+ Delegates & Faculty",
       highlights: [
-        "Name as - DCCS 2024",
+        "Name as - DCCS 2026",
         "LOCATION - INDIA HABITAT CENTRE, NEW DELHI",
         "DATES - 14-15 NOVEMBER",
         "Workshops held on 13 Nov 2026",

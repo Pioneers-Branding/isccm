@@ -19,13 +19,13 @@ const GalleryPage = () => {
       // 21st DCCS 2026 Main Conference
       {
           id: 301,
-          title: "DCCS 2024",
+          title: "DCCS 2026",
           category: "Conference",
           image: "/WhatsApp Image 2026-11-18 at 8.37.30 PM.jpeg",
           date: "14-15 NOVEMBER",
           location: "INDIA HABITAT CENTRE, NEW DELHI",
           description:
-              "21st Delhi Critical Care Symposium 2026 (DCCS 2024 / 2026) inaugural and main conference proceedings held at The Stein Auditorium, India Habitat Centre, New Delhi. Featuring traditional lamp lighting, dignitary felicitation, souvenir launch, and academic sessions.",
+              "21st Delhi Critical Care Symposium (DCCS 2026) inaugural and main conference proceedings held at The Stein Auditorium, India Habitat Centre, New Delhi. Featuring traditional lamp lighting, dignitary felicitation, souvenir launch, and academic sessions.",
       },
       // 21st DCCS 2026 Pre-Conference Workshops (13th November 2026)
       {
